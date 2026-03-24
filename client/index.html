@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <button onclick="showScreen('pos-screen')">POS</button>
+        <button onclick="showScreen('inventory-screen')">Inventory</button>
+        <button onclick="showScreen('reports-screen')">Reports</button>
+        <button onclick="downloadBackup()">Backup DB</button>
+    </nav>
+
+    <!-- POS Screen -->
+    <div id="pos-screen" class="screen">
+        <div class="pos-container">
+            <div class="pos-left">
+                <div class="search-bar">
+                    <input type="text" id="barcode-input" placeholder="Scan Barcode or Search (Name/Barcode)" autofocus>
+                    <button id="add-manual">Add Manual</button>
+                </div>
+                <div class="cart-container">
+                    <table id="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Discount</th>
+                                <th>Subtotal</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-body">
+                            <!-- Items here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="pos-right">
+                <div class="summary">
+                    <h2>Total: LKR <span id="grand-total">0.00</span></h2>
+                    <div class="bill-discount">
+                        <label>Bill Discount:</label>
+                        <input type="number" id="bill-discount-val" value="0" step="0.01">
+                        <select id="bill-discount-type">
+                            <option value="amount">LKR</option>
+                            <option value="percent">%</option>
+                        </select>
+                    </div>
+                    <div class="payment-methods">
+                        <button class="pay-btn cash" onclick="checkout('Cash')">Cash</button>
+                        <button class="pay-btn card" onclick="checkout('Card')">Card</button>
+                    </div>
+                    <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory Screen -->
+    <div id="inventory-screen" class="screen" style="display:none;">
+        <h2>Inventory Management</h2>
+        <div class="inventory-actions">
+            <button onclick="openProductModal()">Add Product</button>
+            <button onclick="openCategoryModal()">Manage Categories</button>
+        </div>
+        <table id="inventory-table">
+            <thead>
+                <tr>
+                    <th>Barcode</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Cost</th>
+                    <th>Selling</th>
+                    <th>Stock</th>
+                    <th>Min</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="inventory-body">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Reports Screen -->
+    <div id="reports-screen" class="screen" style="display:none;">
+        <h2>Reports</h2>
+        <div class="report-buttons">
+            <button onclick="loadDailyReport()">Daily Report</button>
+            <button onclick="loadMonthlyReport()">Monthly Report</button>
+            <button onclick="loadProfitLoss()">Profit/Loss</button>
+            <button onclick="loadInventoryValuation()">Inventory Valuation</button>
+        </div>
+        <div id="report-content">
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3 id="modal-title">Add Product</h3>
+            <input type="hidden" id="p-id">
+            <input type="text" id="p-name" placeholder="Product Name">
+            <select id="p-category">
+                <option value="">Select Category</option>
+            </select>
+            <input type="text" id="p-barcode" placeholder="Barcode (Leave blank for internal)">
+            <input type="number" id="p-cost" placeholder="Cost Price">
+            <input type="number" id="p-selling" placeholder="Selling Price">
+            <input type="number" id="p-stock" placeholder="Initial Stock">
+            <input type="number" id="p-min" placeholder="Low Stock Threshold">
+            <div class="modal-buttons">
+                <button onclick="saveProduct()">Save</button>
+                <button onclick="closeProductModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div id="category-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3>Add Category</h3>
+            <input type="text" id="cat-name" placeholder="Category Name">
+            <button onclick="saveCategory()">Add</button>
+            <button onclick="closeCategoryModal()">Close</button>
+            <ul id="category-list"></ul>
+        </div>
+    </div>
+
+    <div id="receipt-container" style="display:none;">
+        <!-- Receipt content for printing -->
+    </div>
+
+    <!-- Search Results Modal -->
+    <div id="search-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3>Select Product</h3>
+            <div id="search-results-list" style="max-height: 300px; overflow-y: auto;"></div>
+            <button onclick="closeSearchModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

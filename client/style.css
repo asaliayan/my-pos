@@ -1,0 +1,159 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+}
+
+nav {
+    background: #333;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+nav button {
+    background: #444;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1.1em;
+}
+
+nav button:hover {
+    background: #555;
+}
+
+.screen {
+    padding: 20px;
+}
+
+.pos-container {
+    display: flex;
+    gap: 20px;
+}
+
+.pos-left {
+    flex: 2;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.pos-right {
+    flex: 1;
+    background: #e9ecef;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 12px;
+    font-size: 1.2em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.summary h2 {
+    font-size: 2em;
+    margin-top: 0;
+}
+
+.bill-discount {
+    margin-bottom: 20px;
+    background: white;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.pay-btn {
+    padding: 25px;
+    font-size: 1.8em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.cash { background: #28a745; }
+.card { background: #007bff; }
+.clear-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-content input, .modal-content select {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.low-stock {
+    background-color: #ffcccc;
+}
+
+/* Receipt Styles */
+@media print {
+    body * { visibility: hidden; }
+    #receipt-container, #receipt-container * { visibility: visible; }
+    #receipt-container {
+        position: absolute;
+        left: 0; top: 0;
+        width: 58mm;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 12px;
+    }
+    nav, .screen, .modal { display: none !important; }
+}
